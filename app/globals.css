@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #c8a233;
+  --gold-bright: #f0ce5c;
+  --bone: #f2efe9;
+  --ink: #08080a;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--bone);
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: #08080a;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2f;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep, #8a6e17);
+}
+
+/* Grano de película */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+.grain-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
+}
+
+/* Retícula tenue */
+.hairline-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(242, 239, 233, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.05) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+/* Titulares */
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/* La itálica de Instrument Serif se inclina bastante: un poco de margen
+   derecho evita que la última letra toque el borde del contenedor. */
+.display .italic,
+.display em,
+em.display {
+  padding-right: 0.06em;
+}
+
+.overline {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Máscara de revelado de línea.
+   El padding interior evita que overflow:hidden recorte los descendentes
+   (p, g, y, j) y la inclinación de la itálica. El margen negativo compensa
+   ese padding para que la caja siga midiendo lo mismo en el layout. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.24em;
+  margin-bottom: -0.24em;
+  padding-right: 0.1em;
+  margin-right: -0.1em;
+  padding-top: 0.04em;
+  margin-top: -0.04em;
+}
+
+/* Sello ANULADO */
+.stamp {
+  border: 3px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.18em;
+  mix-blend-mode: screen;
+}
+
+/* Papel del comparendo */
+.paper {
+  background:
+    radial-gradient(120% 90% at 15% 0%, #fbfaf7 0%, #eceae3 55%, #dedad0 100%);
+  color: #14140f;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 30px 70px -30px rgba(0, 0, 0, 0.9);
+}
+
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 21px,
+    rgba(20, 20, 15, 0.07) 21px 22px
+  );
+}
+
+/* Borde de vidrio dorado */
+.gold-edge {
+  position: relative;
+}
+.gold-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(240, 206, 92, 0.55),
+    rgba(200, 162, 51, 0.06) 40%,
+    rgba(240, 206, 92, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Utilidad full-bleed */
+.bleed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
